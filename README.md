@@ -28,3 +28,16 @@ SchemaFlow is a client-side React + TypeScript application powered by Vite, Reac
 - **Parser (`src/parser/`)**: Balanced-parenthesis SQL DDL scanner converting `CREATE TABLE` statements into an in-memory `Table[]` graph model.
 - **Canvas & Layout**: React Flow renders interactive entity nodes and foreign-key edges with automatic hierarchical layout via `dagre`.
 - **Generators & Linters**: Bidirectional code generation to T-SQL, PostgreSQL, MySQL, Oracle SQL, Mermaid `erDiagram`, and JSON workspaces.
+
+## Local Setup & Verification
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the Vite development server
+npm run dev
+
+# 3. Type-check and build for production
+npm run build
+```
