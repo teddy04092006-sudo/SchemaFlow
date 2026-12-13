@@ -21,3 +21,10 @@ npm run build
 ```
 ## Deploy
 Import the repo into Vercel (`vercel.json` included) / Import repo vào Vercel.
+
+## Architecture Overview
+
+SchemaFlow is a client-side React + TypeScript application powered by Vite, React Flow, and `dagre`:
+- **Parser (`src/parser/`)**: Balanced-parenthesis SQL DDL scanner converting `CREATE TABLE` statements into an in-memory `Table[]` graph model.
+- **Canvas & Layout**: React Flow renders interactive entity nodes and foreign-key edges with automatic hierarchical layout via `dagre`.
+- **Generators & Linters**: Bidirectional code generation to T-SQL, PostgreSQL, MySQL, Oracle SQL, Mermaid `erDiagram`, and JSON workspaces.
