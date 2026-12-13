@@ -41,3 +41,5 @@ npm run dev
 # 3. Type-check and build for production
 npm run build
 ```
+
+[![CI](https://github.com/teddy04092006-sudo/SchemaFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/teddy04092006-sudo/SchemaFlow/actions/workflows/ci.yml)
