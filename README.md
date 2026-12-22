@@ -29,6 +29,27 @@ SchemaFlow is a client-side React + TypeScript application powered by Vite, Reac
 - **Canvas & Layout**: React Flow renders interactive entity nodes and foreign-key edges with automatic hierarchical layout via `dagre`.
 - **Generators & Linters**: Bidirectional code generation to T-SQL, PostgreSQL, MySQL, Oracle SQL, Mermaid `erDiagram`, and JSON workspaces.
 
+### Bidirectional Sync Flow
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant Editor as SQL Editor
+  participant Parser as SQLParser
+  participant Model as Table[] Model
+  participant Canvas as React Flow + dagre
+  participant Gen as SQL/Mermaid Generator
+
+  User->>Editor: Edit CREATE TABLE DDL
+  Editor->>Parser: parseSQL(sql)
+  Parser-->>Model: Table[] + FK edges
+  Model->>Canvas: Auto-layout & render nodes
+  User->>Canvas: Add table / connect FK
+  Canvas->>Model: Mutate Table[]
+  Model->>Gen: generateSQL(tables, dialect)
+  Gen-->>Editor: Sync updated SQL
+```
+
 ## Local Setup & Verification
 
 ```bash
