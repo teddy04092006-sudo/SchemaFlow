@@ -62,3 +62,10 @@ npm run dev
 # 3. Type-check and build for production
 npm run build
 ```
+
+## Built-in Schema Linter Rules
+
+`src/analyzer/linter.ts` runs real-time checks on the parsed `Table[]` model:
+- **Missing Primary Key (`warn`)**: Flags tables without any `PRIMARY KEY` column.
+- **Foreign Key Index (`info`)**: Suggests adding an index on foreign-key columns and warns (`warn`) if the referenced target table does not exist in the current schema.
+- **Monetary Precision (`info`)**: Recommends `DECIMAL(18,2)` instead of floating-point types (`FLOAT`, `REAL`, `DOUBLE`) for currency-named columns (`price`, `amount`, `total`, `balance`, `cost`, `fee`).
